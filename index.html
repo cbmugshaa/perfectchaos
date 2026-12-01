@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png?v=4">
+<link rel="apple-touch-icon" href="icon-180.png?v=5">
 <style>
 :root{
   --bg:#000; --card:#121214; --card2:#1c1c1e; --line:#2a2a2d;
@@ -475,10 +475,27 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
 
   <!-- CARE -->
   <div class="sub" id="s-care">
-    <div class="card empty">
-      <div class="big">Care</div>
-      Skin · hair · teeth.<br>Waiting on your brain-dump.
+    <div class="card hero">
+      <div class="row"><span class="label" id="c-phase-l"></span><span class="pill" id="c-phase-p"></span></div>
+      <div class="big" style="margin-top:4px">Skin · face + neck</div>
+      <div class="muted small" style="margin-top:4px">Fade dark marks, smooth forehead texture, soften forehead lines, even out the back of the neck.</div>
+      <div id="c-due"></div>
     </div>
+
+    <h2>Morning</h2>
+    <div class="card"><div id="c-am"></div></div>
+
+    <h2 id="c-pm-h">Night</h2>
+    <div class="card"><div id="c-pm"></div></div>
+
+    <h2>Any time</h2>
+    <div class="card"><div id="c-sweat"></div></div>
+
+    <details><summary>Products<span class="chev"></span></summary><div class="dbody" id="c-products"></div></details>
+    <details><summary>Rules &amp; cautions<span class="chev"></span></summary><div class="dbody" id="c-rules"></div></details>
+    <details><summary>Progress<span class="chev"></span></summary><div class="dbody" id="c-progress"></div></details>
+    <div class="small muted" style="text-align:center;margin-top:14px">Hair · teeth: not covered yet.</div>
+  </div>
   </div>
 </section>
 
@@ -905,10 +922,10 @@ let AC=null,tEnd=0,tInt=null;
 function chime(){try{if(!AC)return;[0,.22,.44].forEach((d,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=i===2?1320:880;g.gain.setValueAtTime(.0001,AC.currentTime+d);g.gain.exponentialRampToValueAtTime(.35,AC.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d+.2);o.connect(g).connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.22)})}catch(e){}}
 function tick(){
   const left=Math.max(0,Math.round((tEnd-Date.now())/1000));const pill=$('timer-pill');
-  if(left>0){$('timer-txt').textContent='Rest '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');pill.classList.remove('go');return}
-  clearInterval(tInt);tInt=null;chime();pill.classList.add('go');$('timer-txt').textContent='Go. Next set.';setTimeout(()=>{if(!tInt)pill.classList.remove('on','go')},4000);
+  if(left>0){$('timer-txt').textContent=(window._tLabel||'Rest')+' '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');pill.classList.remove('go');return}
+  clearInterval(tInt);tInt=null;chime();pill.classList.add('go');$('timer-txt').textContent=window._tLabel==='Rest'?'Go. Next set.':'Done. Next step.';setTimeout(()=>{if(!tInt)pill.classList.remove('on','go')},4000);
 }
-function startRest(sec){
+function startRest(sec,label){window._tLabel=label||'Rest';
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
   tEnd=Date.now()+sec*1000;$('timer-pill').classList.add('on');clearInterval(tInt);tInt=setInterval(tick,250);tick();
 }
@@ -1174,6 +1191,48 @@ $('r-g-skip').onclick=()=>{if(G.i<REL.length-1)gLoad(G.i+1);else gStop()};
 $('r-g-back').onclick=()=>{gLoad(Math.max(0,G.i-1))};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G.int){gTick();try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>G.lock=l).catch(()=>{})}catch(e){}}});
 renderRel();
+
+/* ================= CARE ================= */
+const CARE_SWITCH='2026-12-14';
+const CT={cleanse:60,dry:120,az:120,gly:300};
+function carePhase(){return isoToday()>=CARE_SWITCH?2:1}
+const RINSE={t:'Rinse',s:'Water. Cetaphil instead (1 pump, 30–60s) if sweaty or oily. Lukewarm, not hot.',tm:['cleanse','Cleanse']};
+const PAT={t:'Pat dry',s:'Face towel. Press, don\'t rub.'};
+const SPF={t:'Sunscreen',s:'Bondi Sands Face SPF 50+, two finger-lengths for face and neck. Back of the neck too.'};
+const AZ={t:'AZclear',s:'Pea-sized for the face, plus a little for the neck. Thin layer. Let it dry 1–2 min. Tingle okay, burning isn\'t.',tm:['az','AZclear dry']};
+const QV={t:'QV Ceramides',s:'Thin layer. Seal it in.'};
+function careAM(){return carePhase()===1?[RINSE,PAT,SPF]:[RINSE,PAT,AZ,{t:'QV Ceramides (optional)',s:'Thin layer, only if AZclear feels drying or skin feels tight.'},SPF]}
+function carePM(){const gly=[2,5].includes(new Date().getDay())&&carePhase()===2;
+  return [{t:'Cleanse',s:'Cetaphil Daily Facial Cleanser, 1 pump, 30–60s. Lukewarm water.',tm:['cleanse','Cleanse']},
+    {t:'Pat dry, then wait',s:'Skin fully dry before acid.',tm:['dry','Dry']},
+    gly?{t:'Glycolic 7% toner',s:'Tue/Fri. Cotton pad, one outward swipe over the face, then down the neck (2nd pad if needed). Swipe, don\'t scrub. Wait 5 min.',tm:['gly','Glycolic wait']}:AZ,
+    QV]}
+const CPRODUCTS=[['Cetaphil Daily Facial Cleanser','cleansing'],['AZclear Action (azelaic acid 20%)','dark marks and breakouts · main product'],['The Ordinary Glycolic Acid 7% Toner','exfoliation and texture'],['QV Ceramides Moisturising Cream','night moisturiser, barrier repair'],['Bondi Sands Face SPF 50+ (fragrance-free)','sun protection'],['Swisspers cotton pads','glycolic only'],['White face towel','pat drying only'],['Planned: tretinoin via a GP','not decided yet · review around March']];
+const CRULES=['<b>One acid per session.</b> Never AZclear and glycolic together.','Keep both acids off the under-eyes.','<b>Sunscreen every morning, even indoors.</b> Glycolic makes skin sun-sensitive, and UV darkens marks.','No scrubbing or rubbing: towel, scrub or loofah. Friction darkens skin.','No "lightening" creams.','Glycolic stings on the neck → face only.','AZclear stings → QV first, AZclear on top.','Sunscreen or AZclear pills → cleanse in the morning instead of a water rinse.','<b>Irritation</b> (stinging that lasts more than a few minutes, flaking, raw or tight skin) → stop glycolic for a week, AZclear + QV only.','See a GP if the neck turns velvety or thick, still breaking out regularly after 12 weeks, or for tretinoin (around March).','Glycolic: Tue + Fri nights only, 3–4 days apart.'];
+const CPROG=['<b>Photos:</b> clean, dry face, window daylight, no flash. One straight on, one each side. Same spot, same time of day.','<b>Every 4 weeks.</b>','<b>Timeline:</b> visible change at 8–12 weeks. Properly even skin in 4–6 months.','<b>Forehead lines:</b> catch yourself raising your brows.'];
+function careToday(){const k=keyFor(new Date());if(!S.care||S.care.date!==k)S.care={date:k,t:{},towel:(S.care&&S.care.towel)||null,photo:(S.care&&S.care.photo)||null};return S.care}
+const daysSince=iso=>iso?Math.floor((new Date(isoToday()+'T00:00:00')-new Date(iso+'T00:00:00'))/864e5):null;
+function careList(el,items,prefix){const c=careToday();
+  el.innerHTML=items.map(x=>'<div class="check'+(c.t[prefix+x.t]?' done':'')+'" data-k="'+prefix+x.t+'" style="cursor:pointer"><span class="box">'+tickSVG+'</span><span class="ct">'+x.t+'<div class="cs" style="color:var(--dim);font-weight:500">'+x.s+'</div>'+(x.tm?'<span class="pill" data-tm="'+CT[x.tm[0]]+'" data-l="'+x.tm[1]+'" style="margin-top:6px;cursor:pointer">▶ '+fmt(CT[x.tm[0]])+' timer</span>':'')+'</span></div>').join('');
+  el.querySelectorAll('.check').forEach(b=>b.onclick=ev=>{const tm=ev.target.closest('[data-tm]');if(tm){startRest(+tm.dataset.tm,tm.dataset.l);return}
+    const k=b.dataset.k;c.t[k]=!c.t[k];save();renderCare()});}
+function renderCare(){
+  const c=careToday(),ph=carePhase();
+  $('c-phase-l').textContent=ph===1?'Start phase · to 13 Dec':'Full routine';
+  $('c-phase-p').textContent=ph===1?'Full from 14 Dec':(([2,5].includes(new Date().getDay()))?'Glycolic night':'AZclear night');
+  careList($('c-am'),careAM(),'AM:');careList($('c-pm'),carePM(),'PM:');
+  careList($('c-sweat'),[{t:'Post-sweat cleanse (optional)',s:'After the gym or sweating: Cetaphil, pat dry, reapply Bondi Sands if it\'s still daytime.',tm:['cleanse','Cleanse']}],'X:');
+  const tw=daysSince(c.towel),phd=daysSince(c.photo);
+  const due=[];
+  due.push('<div class="row" style="margin-top:10px"><span class="small"><b>Face towel</b> · '+(tw===null?'not tracked yet':tw>=3?'<span style="color:var(--blue)">swap due</span>':'swapped '+(tw===0?'today':tw+'d ago'))+'</span><span class="pill" data-act="towel" style="cursor:pointer">Swapped</span></div>');
+  due.push('<div class="row" style="margin-top:8px"><span class="small"><b>Progress photos</b> · '+(phd===null?'<span style="color:var(--blue)">take baseline</span>':phd>=28?'<span style="color:var(--blue)">due</span>':'next in '+(28-phd)+'d')+'</span><span class="pill" data-act="photo" style="cursor:pointer">Taken</span></div>');
+  $('c-due').innerHTML=due.join('');
+  $('c-due').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{c[b.dataset.act]=isoToday();save();renderCare()});
+  $('c-products').innerHTML=CPRODUCTS.map(p=>'<div class="line"><b>'+p[0]+'</b><div class="small muted">'+p[1]+'</div></div>').join('');
+  $('c-rules').innerHTML=CRULES.map(x=>'<div class="line">'+x+'</div>').join('');
+  $('c-progress').innerHTML=CPROG.map(x=>'<div class="line">'+x+'</div>').join('');
+}
+renderCare();
 
 /* ---------- handbook ---------- */
 let hbLoaded=false;
