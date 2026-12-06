@@ -352,6 +352,15 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
       <span class="pill" style="font-size:14px;padding:6px 12px">Dunk</span><span class="pill" style="font-size:14px;padding:6px 12px">Jump higher</span><span class="pill" style="font-size:14px;padding:6px 12px">Sprint faster</span><span class="pill" style="font-size:14px;padding:6px 12px">Strong legs</span>
     </div>
 
+    <h2>Arm · monthly</h2>
+    <div class="card">
+      <div class="row"><div><div class="label">Relaxed</div><div class="nstat" id="arm-r"></div></div><div><div class="label">Flexed</div><div class="nstat" id="arm-f"></div></div><span class="pill" id="arm-due"></span></div>
+      <div class="small" style="font-weight:700;margin-top:8px" id="arm-chg"></div>
+      <div class="wlog"><input type="number" step="0.1" inputmode="decimal" placeholder="relaxed cm" id="arm-in-r"><input type="number" step="0.1" inputmode="decimal" placeholder="flexed cm" id="arm-in-f"><button id="arm-add">Log</button></div>
+      <div class="small muted" style="margin-top:8px">Same arm, same time of day, before training.</div>
+      <details style="background:none;margin:8px 0 0"><summary style="padding:10px 0">All measurements<span class="chev"></span></summary><div id="arm-list"></div></details>
+    </div>
+
     <h2>Benchmarks</h2>
     <div class="tiles" id="bench"></div>
 
@@ -482,6 +491,14 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
       <div class="big" style="margin-top:4px">Skin · face + neck</div>
       <div class="muted small" style="margin-top:4px">Fade dark marks, smooth forehead texture, soften forehead lines, even out the back of the neck.</div>
       <div id="c-due"></div>
+    </div>
+
+    <h2>Sleep</h2>
+    <div class="card">
+      <div class="row"><div><div class="label">Wake</div><div class="nstat">8:00</div></div><div style="text-align:right"><div class="label">Lights out</div><div class="nstat">12:00</div></div></div>
+      <div class="small muted" style="margin-top:8px">Every day, weekends included.</div>
+      <div class="line small" style="margin-top:8px">Target 7:30 wake / 11:30 lights out by mid-January. Move 30 min every 3–4 days.</div>
+      <div class="line small">Late shift: sleep in 1 hour max.</div>
     </div>
 
     <h2>Morning</h2>
@@ -729,7 +746,7 @@ const WEEK={
   3:{main:'Gym · Pull A',tag:'Pull',home:'Dips · skull crushers · lean-away laterals · scapular depressions'},
   4:{main:'Gym · Legs B',tag:'Legs B',home:'Hard pull-ups · DB curl · hammer curl · wrist curl · reverse curl · laterals · ab wheel · easy pull-ups'},
   5:{main:'Gym · Push B',tag:'Push',home:'Easy pull-ups only. Rest before raw day.'},
-  6:{main:'Raw day',tag:'Raw',home:'Max intent, full rest, no conditioning. Then dips · skull crushers · DB curl · hammer curl · laterals · scap depressions · ab wheel · push-up plus'},
+  6:{main:'Raw day',tag:'Raw',home:'Max intent, full rest, no conditioning. Then dips · skull crushers · laterals · scap depressions · ab wheel · push-up plus'},
   0:{main:'Gym · Pull B',tag:'Pull',home:'Dips · skull crushers · scapular depressions · weekly review'}
 };
 const DAILY=[
@@ -766,19 +783,21 @@ const CUE={
 };
 const PROGRAM=[
   {name:'Push',days:'Tue · Fri',ex:[
-    ['Priming + push-up plus','2 × 8–10 · easy'],
-    ['Flat DB press','2 sets, both to failure, optional 3rd · 5–8 reps · rest 2–3 min (up to 4 after failure) · 25kg',CUE.press,[120,180,240]],
-    ['Incline DB press, 30°','2 sets, both to failure, optional 3rd · 5–8 reps · rest 2–3 min (up to 4 after failure) · 22.5kg',CUE.press,[120,180,240]],
-    ['Plate-loaded shoulder press','2 × 5–8 · RIR 1, last TF · 2 min','Handles start at shoulder height. Elbows slightly in front of the body. Shoulders down.'],
-    ['Pec deck','2 × 10–15 · last to failure · 90s','Full stretch, squeeze, blades down.']
+    ['Priming','Bear breathing × 5 · scapular pull-ups 1 × 5–8 · push-up plus 2 × 8–10'],
+    ['Flat DB press','2–3 × 5–8 · both sets to technical failure, 3rd optional · rest 2–3 min (4 after failure) · 25kg',CUE.press,[120,180,240]],
+    ['Incline DB press, 30°','2–3 × 5–8 · both sets to technical failure, 3rd optional · rest 2–3 min (4 after failure) · 22.5kg',CUE.press,[120,180,240]],
+    ['Plate-loaded shoulder press','2 × 5–8 · RIR 1, last set to failure','Neutral grip, elbows ~30° forward. Handles start at shoulder height. Shoulders down.',[60,90]],
+    ['Pec deck','2 × 10–15 · last set to failure','Full stretch, squeeze, blades down.',[60,90]],
+    ['Seated dip machine','2 × 5–8 · RIR 1, last set to failure','Shoulders down, torso upright. Elbows straight back.',[60,90]]
   ]},
   {name:'Pull',days:'Wed · Sun',ex:[
-    ['Priming','Bear breathing · scapular pull-ups · serratus · 5 min'],
-    ['Iso row, flared, thumbless','3 × 5–8 · RIR 1, last TF · 3 min · 17.5–20kg/side','Wrap: blades reach forward. Piston: blades back with straight arms. Then elbows drive back. Chest glued to the pad.'],
-    ['Lat pulldown, overhand ~1.5× shoulders','3 × 5–8 · RIR 1, last TF · 2 min · 52–55kg','Full stretch at the top. Shoulders away from the ears. Bend the bar. Elbows to back pockets. Chest up to meet the bar.'],
-    ['Single-arm iso row, neutral, left first','2 × 8–12 · RIR 0–1 · 90s · 20kg','Wrap, blade first, elbow sweeps in an arc to the hip. Torso square.'],
-    ['Reverse pec deck','2–3 × 12–15 · last to failure · 90s','Arms slightly bent and locked. Lead with the elbows to shoulder line. Don\'t pinch the blades hard.'],
-    ['Ab crunch machine (Sun only)','2–3 × 10–15 · last to failure · 60s']
+    ['Priming','Bear breathing · scapular pull-ups'],
+    ['Iso row, flared, thumbless','3 × 5–8 · RIR 1, last TF · 3 min · 17.5–20kg/side','Wrap: blades reach forward. Piston: blades back with straight arms. Then elbows drive back. Chest glued to the pad.',[120,180]],
+    ['Lat pulldown, overhand ~1.5× shoulders','3 × 5–8 · RIR 1, last TF · 2 min · 52–55kg','Full stretch at the top. Shoulders away from the ears. Bend the bar. Elbows to back pockets. Chest up to meet the bar.',[120,180]],
+    ['Single-arm iso row, neutral, left first','2 × 8–12 · RIR 0–1 · 20kg','Wrap, blade first, elbow sweeps in an arc to the hip. Torso square.',[60,90]],
+    ['Reverse pec deck','2–3 × 12–15 · last to failure','Arms slightly bent and locked. Lead with the elbows to shoulder line. Don\'t pinch the blades hard.',[60,90]],
+    ['EZ-bar curl','2 × 6–10 · RIR 1, last set to failure','No body swing. Elbows pinned.',[60,90]],
+    ['Ab crunch machine (Sun only)','2–3 × 10–15 · last to failure',null,[60,90]]
   ]},
   {name:'Legs A',days:'Mon · strength',ex:[
     ['Single-leg glute bridge, left first','2 × 10 · easy'],
@@ -796,22 +815,22 @@ const PROGRAM=[
     ['Standing single-leg calf raise, left first','3 × 10–15 · last to failure · 60s']
   ],note:'Single leg, hamstrings, power, trunk. First session dropped in a broken week.'},
   {name:'Home',days:'Evenings',ex:[
-    ['Hard pull-ups','3 @ RIR 1 · Mon, Thu'],
-    ['DB curl','3 × 8–12 · Mon, Thu, Sat'],
-    ['Hammer curl','2 × 10–15 · Mon, Thu, Sat'],
-    ['Wrist curl','2 × 15–20 · Mon, Thu'],
-    ['Reverse curl','2 × 12–15 · Mon, Thu'],
-    ['DB lateral raise','4 × 12–20 · Mon, Thu, Sat',CUE.lat],
-    ['Single-arm lean-away lateral raise','4 × 12–20 · Wed','Hold something sturdy, lean away. Lead with the elbow, stop at shoulder height. Traps down.'],
-    ['Dips','2–3 × 8–15 · Wed, Sat, Sun','Torso upright, elbows straight back, shoulders down. Start at 90° elbow depth.'],
-    ['Standing DB skull crusher','2–3 × 10–15 · one DB, both hands · Wed, Sat, Sun',CUE.oh],
-    ['Scapular depression on dip bars','2–3 × 8–12 · 1s hold · Wed, Sat, Sun'],
-    ['Ab wheel, kneeling, full range','3 × 3–5 · Tue, Thu, Sat','Ribs down, pelvis tucked, never let the lower back sag.'],
-    ['Push-up plus, hard','2–3 × 8–12 · Tue, Sat'],
+    ['Hard pull-ups','3 @ RIR 1 · Mon, Thu',null,[60,90]],
+    ['DB curl','3 × 8–12 · Mon, Thu',null,[60,90]],
+    ['Hammer curl','2 × 10–15 · Mon, Thu',null,[60,90]],
+    ['Wrist curl','2 × 15–20 · Mon, Thu',null,[60,90]],
+    ['Reverse curl','2 × 12–15 · Mon, Thu',null,[60,90]],
+    ['DB lateral raise, left first','4 × 12–20 · Mon, Thu, Sat',CUE.lat,[60,90]],
+    ['Single-arm lean-away lateral raise, left first','4 × 12–20 · Wed','Hold something sturdy, lean away. Lead with the elbow, stop at shoulder height. Traps down.',[60,90]],
+    ['Dips','2 × 8–15 · Wed, Sat, Sun','Torso upright, elbows straight back, shoulders down. Start at 90° elbow depth.',[60,90]],
+    ['Standing DB skull crusher','2–3 × 10–15 · one DB, both hands · Wed, Sat, Sun',CUE.oh,[60,90]],
+    ['Scapular depression on dip bars','2–3 × 8–12 · 1s hold · Wed, Sat, Sun',null,[60,90]],
+    ['Ab wheel, kneeling, full range','3 × 3–5 · Tue, Thu, Sat','Ribs down, pelvis tucked, never let the lower back sag.',[60,90]],
+    ['Push-up plus, hard','2–3 × 8–12 · Tue, Sat',null,[60,90]],
     ['Easy pull-ups','4–6 mini-sets of 2–3 crisp reps · Mon, Thu, Fri · never to failure'],
-    ['Box pistol, left first','3 × 3–5 each · Tue'],
-    ['Cossack squat','2 × 6–8 each · Tue']
-  ],note:'No home legs the day before gym legs or raw day. No easy pull-ups on or the day before pull days.'},
+    ['Box pistol, left first','3 × 3–5 each · Tue',null,[60,90]],
+    ['Cossack squat','2 × 6–8 each · Tue',null,[60,90]]
+  ],note:'Arm work: superset biceps with triceps or laterals, 60–90s between rounds. No home legs the day before gym legs or raw day. No easy pull-ups on or the day before pull days.'},
   {name:'Raw day',days:'Sat',ex:[
     ['Warm-up','A-skips, high knees, bounding, falling starts, build-ups · 15 min'],
     ['10m accelerations','6 reps · 90s+'],
@@ -841,7 +860,7 @@ const ROUTINES=[
 const WHY=['“I want to get <span>strong as fuck</span>.”','“Strong, muscular, and <span>explosive</span>.”','“I don\'t want to just be toned. I want to get <span>big</span> too.”','“I have <span>no excuses</span> to not be the most consistent.”'];
 const PATTERNS=['Skipping legs','Going on and off with the gym','Waiting 4+ hours to eat','Late nights on the phone','Left shoulder hiking','Standing staggered, left leg back','Underloading out of caution (the “humble gimmick”)','Random easy reps instead of hard sets','Chasing feel or new exercise trends','Too many goals at once','Not logging numbers'];
 
-const HOMEDAYS={1:['Hard pull-ups','DB curl','Hammer curl','Wrist curl','Reverse curl','DB lateral raise','Easy pull-ups'],2:['Ab wheel, kneeling, full range','Push-up plus, hard','Box pistol, left first','Cossack squat'],3:['Dips','Standing DB skull crusher','Single-arm lean-away lateral raise','Scapular depression on dip bars'],4:['Hard pull-ups','DB curl','Hammer curl','Wrist curl','Reverse curl','DB lateral raise','Ab wheel, kneeling, full range','Easy pull-ups'],5:['Easy pull-ups'],6:['Dips','Standing DB skull crusher','DB curl','Hammer curl','DB lateral raise','Scapular depression on dip bars','Ab wheel, kneeling, full range','Push-up plus, hard'],0:['Dips','Standing DB skull crusher','Scapular depression on dip bars']};
+const HOMEDAYS={1:['Hard pull-ups','DB curl','Hammer curl','Wrist curl','Reverse curl','DB lateral raise, left first','Easy pull-ups'],2:['Ab wheel, kneeling, full range','Push-up plus, hard','Box pistol, left first','Cossack squat'],3:['Dips','Standing DB skull crusher','Single-arm lean-away lateral raise, left first','Scapular depression on dip bars'],4:['Hard pull-ups','DB curl','Hammer curl','Wrist curl','Reverse curl','DB lateral raise, left first','Ab wheel, kneeling, full range','Easy pull-ups'],5:['Easy pull-ups'],6:['Dips','Standing DB skull crusher','DB lateral raise, left first','Scapular depression on dip bars','Ab wheel, kneeling, full range','Push-up plus, hard'],0:['Dips','Standing DB skull crusher','Scapular depression on dip bars']};
 const MAINDAY={1:'Legs A',4:'Legs B',2:'Push',3:'Pull',5:'Push',6:'Raw day',0:'Pull'};
 /* ---------- render build ---------- */
 const now=new Date();
@@ -978,7 +997,8 @@ const repsOf=t=>(String(t).match(/\d+/g)||[]).map(Number);
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function logLine(x){return (x.w?x.w+'kg × ':'')+x.reps.join(', ')+' · '+sum(x.reps)+' total'}
-function logPanel(name){
+function topRep(desc){const m=String(desc||'').match(/×\s*(\d+)–(\d+)/);return m?+m[2]:null}
+function logPanel(name,desc){
   if(NOLOG.test(name))return '';
   const L=(S.logs[name]||[]).slice().sort((a,b)=>a.d<b.d?-1:1),t=isoToday();
   const today=L.find(x=>x.d===t),prev=L.filter(x=>x.d<t).pop();
@@ -986,12 +1006,13 @@ function logPanel(name){
   if(prev){h+='<div class="label">Number to beat · '+new Date(prev.d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'})+'</div><div class="ntb">'+logLine(prev)+'</div><div class="ntt">Beat '+sum(prev.reps)+' total reps</div>'+(prev.note?'<div class="small muted" style="margin-top:2px">Note: '+esc(prev.note)+'</div>':'')}
   else h+='<div class="label">Number to beat</div><div class="ntb" style="color:var(--dim)">No log yet. This session sets it.</div>';
   if(today){const diff=prev?sum(today.reps)-sum(prev.reps):0;h+='<div class="small" style="margin-top:8px;font-weight:700">Today: '+logLine(today)+(prev?(diff>0?' <span style="color:var(--blue)">· beat by '+diff+'</span>':diff===0?' · matched':' · '+diff):'')+'</div>'+(today.note?'<div class="small muted">Note: '+esc(today.note)+'</div>':'')}
+  const lastL=today||prev,top=topRep(desc);if(lastL&&top&&lastL.reps.length&&lastL.reps.every(r=>r>=top))h+='<div class="small" style="color:var(--blue);font-weight:800;margin-top:8px">All sets hit '+top+' → add weight next time (+2.5kg)</div>';
   h+='<div class="lrow"><input class="lw" inputmode="decimal" placeholder="kg" value="'+(today?today.w||'':prev&&prev.w?prev.w:'')+'"><input class="lr" inputmode="text" placeholder="reps per set, e.g. 8, 7, 6" value="'+(today?today.reps.join(', '):'')+'"></div>'+
-     '<input class="lnote lnn" placeholder="Note (e.g. failed 7th halfway up)" value="'+(today&&today.note?esc(today.note):'')+'">'+
+     '<input class="lnote lnn" placeholder="Partial rep / note (e.g. 7th halfway up)" value="'+(today&&today.note?esc(today.note):'')+'">'+
      '<button class="save">'+(today?'Update today':'Log session')+'</button></div>';
   return h;
 }
-function exHTML(e,dtext){const lp=(e[3]?'<div class="logp rest-row" style="display:none;padding:10px 12px"><div class="label">Rest timer</div><div class="nbtns" style="margin-top:6px">'+e[3].map(t=>'<button data-rest="'+t+'">'+Math.floor(t/60)+':00'+(t===240?' · after failure':'')+'</button>').join('')+'</div></div>':'')+logPanel(e[0]);return '<div class="ex'+(e[2]||lp?' hasx':'')+'"><div class="n">'+e[0]+'</div><div class="d">'+(dtext||e[1])+'</div>'+(e[2]?'<div class="cue">'+e[2]+'</div>':'')+lp+'</div>'}
+function exHTML(e,dtext){const lp=(e[3]?'<div class="logp rest-row" style="display:none;padding:10px 12px"><div class="label">Rest timer</div><div class="nbtns" style="margin-top:6px">'+e[3].map(t=>'<button data-rest="'+t+'">'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+(t===240?' · after failure':'')+'</button>').join('')+'</div></div>':'')+logPanel(e[0],e[1]);return '<div class="ex'+(e[2]||lp?' hasx':'')+'"><div class="n">'+e[0]+'</div><div class="d">'+(dtext||e[1])+'</div>'+(e[2]?'<div class="cue">'+e[2]+'</div>':'')+lp+'</div>'}
 function wireEx(root){
   root.querySelectorAll('.ex').forEach(ex=>{ex.onclick=ev=>{if(ev.target.closest('.logp'))return;ex.classList.toggle('open')}});
   root.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>startRest(+b.dataset.rest));
@@ -1000,7 +1021,7 @@ function wireEx(root){
     const w=parseFloat(p.querySelector('.lw').value)||0,note=p.querySelector('.lnn').value.trim(),t=isoToday();
     const L=(S.logs[name]||[]).filter(x=>x.d!==t);const prev=L.slice().sort((a,b)=>a.d<b.d?-1:1).filter(x=>x.d<t).pop();
     L.push({d:t,w,reps,note});S.logs[name]=L;save();
-    const ex=p.closest('.ex');const tmp=document.createElement('div');tmp.innerHTML=logPanel(name);p.replaceWith(tmp.firstChild);wireEx(ex.parentNode);ex.classList.add('open');
+    const ex=p.closest('.ex');const tmp=document.createElement('div');tmp.innerHTML=logPanel(name,(PROGRAM.flatMap(x=>x.ex).find(e=>e[0]===name)||[])[1]);p.replaceWith(tmp.firstChild);wireEx(ex.parentNode);ex.classList.add('open');
     renderWin();renderWeek();
     if(prev&&sum(reps)>sum(prev.reps))celebrate('Beat it',name.split(',')[0],sum(reps)+' total · +'+(sum(reps)-sum(prev.reps))+' reps');
   });
@@ -1024,10 +1045,27 @@ $('today-card').onclick=()=>{
   wireEx($('day-sheet-body'));
   $('day-sheet').classList.add('on');
 };
+/* arm measurement */
+S.arms=S.arms||[];
+function renderArm(){
+  const A=S.arms.slice().sort((a,b)=>a.d<b.d?-1:1),first=A[0],last=A[A.length-1];
+  $('arm-r').innerHTML=last?last.r.toFixed(1)+'<small>cm</small>':'—';$('arm-f').innerHTML=last?last.f.toFixed(1)+'<small>cm</small>':'—';
+  const ds=last?Math.floor((new Date(isoToday()+'T00:00:00')-new Date(last.d+'T00:00:00'))/864e5):null;
+  $('arm-due').textContent=last==null?'first entry':ds>=28?'due':'next in '+(28-ds)+'d';$('arm-due').className='pill'+(last==null||ds>=28?'':' grey');
+  const sg=v=>(v>=0?'+':'')+v.toFixed(1);
+  $('arm-chg').textContent=A.length>=2?'Since '+new Date(first.d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'})+': relaxed '+sg(last.r-first.r)+'cm · flexed '+sg(last.f-first.f)+'cm':A.length?'Baseline set. Change shows from the next entry.':'';
+  $('arm-list').innerHTML=A.slice().reverse().map(x=>'<div class="wrow"><span>'+new Date(x.d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})+'</span><span><b>'+x.r.toFixed(1)+' / '+x.f.toFixed(1)+'cm</b> <button data-d="'+x.d+'">✕</button></span></div>').join('');
+  $('arm-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.arms=S.arms.filter(x=>x.d!==b.dataset.d);save();renderArm()});
+}
+$('arm-add').onclick=()=>{const r=parseFloat($('arm-in-r').value),f=parseFloat($('arm-in-f').value);if(!r||!f)return;const d=isoToday();
+  const first=S.arms.slice().sort((a,b)=>a.d<b.d?-1:1)[0];S.arms=S.arms.filter(x=>x.d!==d);S.arms.push({d,r,f});save();$('arm-in-r').value='';$('arm-in-f').value='';renderArm();
+  if(first&&f>first.f)celebrate('Arm',f.toFixed(1)+'cm flexed','+'+(f-first.f).toFixed(1)+'cm since you started')};
+renderArm();
+
 /* ================= NUTRITION ================= */
 const NT={waterTarget:2500,milkTarget:3,proTarget:130};
 const PROTEIN=[['Breakfast','~25–35g',30],['Post-gym milk','~8g',8],['Lunch','~30–40g',35],['Snack','~10–30g',20],['Dinner','~30g',30],['Night snack','~8g',8]];
-const WATER_TIMES=[[9,0,'9:00'],[10,30,'10:30'],[13,15,'1:15'],[16,0,'4:00'],[19,0,'7:00']];
+const WATER_TIMES=[[8,0,'8:00'],[9,30,'9:30'],[12,30,'12:30'],[15,30,'3:30'],[18,30,'6:30']];
 const BREAKFASTS=[
   {n:'Oats',t:'80–100g oats cooked in 400ml milk + banana + honey + spoon of PB',p:'~25g protein'},
   {n:'Eggs',t:'3 eggs on 2 toast with PB + glass of milk',p:'~35g protein'}];
@@ -1036,7 +1074,7 @@ const LUNCHES=[
   {n:'Sardine rice',t:'Sardines + rice + fried egg + soy/chilli + milk',p:'~32g'},
   {n:'Egg fried rice',t:'3–4 eggs + rice + frozen veg + soy + milk',p:'~30g'},
   {n:'Leftovers',t:'e.g. beef stew + rice, big plate + milk',p:'~30–40g'}];
-const DEFDAY=[['9:00','Wake: water 400–500ml + creatine'],['9:05','Outside 10–15 min: sunlight, breathing, light mobility'],['9:30','Breakfast'],['10:30','Fill gym bottle (500–750ml during session). Banana + milk only if hungry'],['11:00','Gym'],['12:30','Milk or Up&Go'],['1:15','Lunch + glass of water'],['4:00','Snack (no-whey shake or fruit + nuts) + glass of water'],['7:00','Dinner + glass of water'],['10:00','Snack: milk + banana or nuts'],['12:00','Wind-down'],['1:00','Lights out']];
+const DEFDAY=[['8:00','Wake: water 400–500ml + creatine 6g',480],['8:05','Outside 10–15 min: sunlight, breathing, light mobility',485],['8:30','Breakfast',510],['9:30','Pre-gym: fill gym bottle (500–750ml). Banana + milk only if hungry',570],['9:45','Leave',585],['10:00','Gym (10:00–11:15)',600],['11:30','Post-gym milk',690],['12:30','Lunch + glass of water',750],['3:30','Snack (no-whey shake or fruit + nuts) + glass of water',930],['6:30','Dinner + glass of water',1110],['9:30','Snack: milk + banana or nuts',1290],['11:00','Wind-down',1380],['12:00','Lights out',1440]];
 const NRULES=['Meals before 3pm are the biggest, ~2/3 of the day\'s food. Dinner is a bonus.','Plate: 1–2 palms protein · 2–3 fists carbs · 1–2 thumbs fat · 1 fist fruit/veg · glass of milk.','Finished it easily and not full → add more next time, one part at a time.','Eat every 3–4 hours, hungry or not.','Tuna: 185g tins, any brand. Skipjack is fine (lowest mercury). In oil for more calories. Rotate with sardines and eggs. Rice cooked in bulk.','Water check: pale yellow urine. Milk counts toward fluids.'];
 
 function nutToday(){
@@ -1338,10 +1376,10 @@ function renderToday(){
     'Lunch + glass of water':'<div class="att"><b>'+ln.n+'</b> · '+ln.p+' protein<div class="small muted">'+ln.t+'</div></div>'
   };
   const homeEx=HOMEDAYS[d].map(n=>n.split(',')[0]);
-  const items=DEFDAY.map(x=>({t:x[0],x:x[1],store:'day'}));
+  const items=DEFDAY.map(x=>({t:x[0],x:x[1],store:'day',m:x[2]}));
   // insert evening home extras after dinner, and nightly mobility before wind-down
   const iDinner=items.findIndex(x=>/^Dinner/.test(x.x));
-  items.splice(iDinner+1,0,{t:'Eve',x:'Home extras',store:'xtra',att:'<div class="att small">'+homeEx.join(' · ')+'</div>'});
+  items.splice(iDinner+1,0,{t:'Eve',m:1170,x:'Home extras',store:'xtra',att:'<div class="att small">'+homeEx.join(' · ')+'</div>'});
   const iWind=items.findIndex(x=>x.x==='Wind-down');
   items.splice(iWind,0,{t:'',x:'Nightly mobility · ~8 min',store:'mob',att:'<div class="att small">90/90 switches · hip flexor 45s/side · deep squat 60s · thoracic rotation</div>'});
   items[iWind+1].att='<div class="att small">In bed: phone away, belly breathing, face heavy (2 min). Release section has the guided version.</div>';
@@ -1350,7 +1388,7 @@ function renderToday(){
   const nowM=new Date().getHours()*60+new Date().getMinutes();
   const toM=t=>{const m=t.match(/(\d+):(\d+)/);if(!m)return null;let h=+m[1];if(h<8)h+=12;if(h===12&&t==='12:00')h=24;if(h<9&&+m[1]===1)h=25;return h*60+ +m[2]};
   let nextMarked=false;
-  $('td-tl').innerHTML=items.map((it,i)=>{const dn=isDone(it);let cls='tl'+(dn?' done':'');const m=toM(it.t);if(!dn&&!nextMarked&&m!==null&&m+60>=nowM){cls+=' now';nextMarked=true}
+  $('td-tl').innerHTML=items.map((it,i)=>{const dn=isDone(it);let cls='tl'+(dn?' done':'');const m=it.m!=null?it.m:null;if(!dn&&!nextMarked&&m!==null&&m+60>=nowM){cls+=' now';nextMarked=true}
     const key=it.x.replace(/:.*$/,'').replace(/ \(.*$/,'');const a=it.att||att[it.x]||att[key]||'';
     return '<div class="'+cls+'" data-i="'+i+'"><span class="tt">'+it.t+'</span><span class="box">'+tickSVG+'</span><div class="tx">'+it.x+a+'</div></div>'}).join('');
   $('td-tl').querySelectorAll('.tl').forEach(el=>el.onclick=ev=>{
