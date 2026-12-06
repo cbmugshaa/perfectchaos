@@ -216,7 +216,9 @@ summary .meta{color:var(--dim);font-weight:500;font-size:13px;margin-left:auto}
 .ex{cursor:pointer}
 .ex.hasx .n::after{content:" ›";color:var(--faint)}
 .ex .logp{display:none;margin-top:10px;background:var(--card2);border-radius:12px;padding:12px;cursor:default}
-.ex.open .logp{display:block}
+.ex.open .logp{display:block!important}
+.logp.rest-row{margin-bottom:-4px}
+.logp.rest-row .nbtns button{background:#0f0f11;font-size:13px}
 .ex.open .cue{display:block}
 .logp .ntb{font-size:15px;font-weight:700}
 .logp .ntt{font-size:14px;font-weight:800;color:var(--blue);margin-top:2px}
@@ -722,13 +724,13 @@ S.hist=S.hist||{};S.logs=S.logs||{};
 
 /* ================= BUILD DATA ================= */
 const WEEK={
-  1:{main:'Gym · Legs A',tag:'Legs A',home:'Hard pull-ups · curls + hammers · forearms · laterals · easy pull-ups'},
+  1:{main:'Gym · Legs A',tag:'Legs A',home:'Hard pull-ups · DB curl · hammer curl · wrist curl · reverse curl · laterals · easy pull-ups'},
   2:{main:'Gym · Push A',tag:'Push',home:'Ab wheel · push-up plus · light legs (box pistols, Cossacks)'},
-  3:{main:'Gym · Pull A',tag:'Pull',home:'Dips · skull crushers · scapular depressions'},
-  4:{main:'Gym · Legs B',tag:'Legs B',home:'Hard pull-ups · curls + hammers · forearms · laterals · ab wheel · easy pull-ups'},
+  3:{main:'Gym · Pull A',tag:'Pull',home:'Dips · skull crushers · lean-away laterals · scapular depressions'},
+  4:{main:'Gym · Legs B',tag:'Legs B',home:'Hard pull-ups · DB curl · hammer curl · wrist curl · reverse curl · laterals · ab wheel · easy pull-ups'},
   5:{main:'Gym · Push B',tag:'Push',home:'Easy pull-ups only. Rest before raw day.'},
-  6:{main:'Raw day',tag:'Raw',home:'Max intent, full rest, no conditioning. Then dips · skull crushers · scap depressions · laterals · ab wheel · push-up plus'},
-  0:{main:'Gym · Pull B',tag:'Pull',home:'Dips · scapular depressions · weekly review'}
+  6:{main:'Raw day',tag:'Raw',home:'Max intent, full rest, no conditioning. Then dips · skull crushers · DB curl · hammer curl · laterals · scap depressions · ab wheel · push-up plus'},
+  0:{main:'Gym · Pull B',tag:'Pull',home:'Dips · skull crushers · scapular depressions · weekly review'}
 };
 const DAILY=[
   {t:'Sunlight',s:'15–20 min walk'},
@@ -765,13 +767,10 @@ const CUE={
 const PROGRAM=[
   {name:'Push',days:'Tue · Fri',ex:[
     ['Priming + push-up plus','2 × 8–10 · easy'],
-    ['Flat DB press','3 × 5–8 · RIR 1, last TF · 3 min · 25kg',CUE.press],
-    ['Incline DB press, 30°','3 × 5–8 · RIR 1, last TF · 3 min · 22.5kg',CUE.press],
+    ['Flat DB press','2 sets, both to failure, optional 3rd · 5–8 reps · rest 2–3 min (up to 4 after failure) · 25kg',CUE.press,[120,180,240]],
+    ['Incline DB press, 30°','2 sets, both to failure, optional 3rd · 5–8 reps · rest 2–3 min (up to 4 after failure) · 22.5kg',CUE.press,[120,180,240]],
     ['Plate-loaded shoulder press','2 × 5–8 · RIR 1, last TF · 2 min','Handles start at shoulder height. Elbows slightly in front of the body. Shoulders down.'],
-    ['Pec deck','2 × 10–15 · last to failure · 90s','Full stretch, squeeze, blades down.'],
-    ['Cable lateral raise, left first','3 × 12–20 · last to failure · superset',CUE.lat],
-    ['Cuffed single-arm pushdown, left first','3 × 8–15 · main triceps lift · last to failure · 60–90s · ~10 reps to failure',CUE.tri],
-    ['High-cable overhead extension (or standing skull crusher)','1–2 × 10–15 · form first · 60–90s',CUE.oh+' Cable: lean forward 30–45°.']
+    ['Pec deck','2 × 10–15 · last to failure · 90s','Full stretch, squeeze, blades down.']
   ]},
   {name:'Pull',days:'Wed · Sun',ex:[
     ['Priming','Bear breathing · scapular pull-ups · serratus · 5 min'],
@@ -779,7 +778,6 @@ const PROGRAM=[
     ['Lat pulldown, overhand ~1.5× shoulders','3 × 5–8 · RIR 1, last TF · 2 min · 52–55kg','Full stretch at the top. Shoulders away from the ears. Bend the bar. Elbows to back pockets. Chest up to meet the bar.'],
     ['Single-arm iso row, neutral, left first','2 × 8–12 · RIR 0–1 · 90s · 20kg','Wrap, blade first, elbow sweeps in an arc to the hip. Torso square.'],
     ['Reverse pec deck','2–3 × 12–15 · last to failure · 90s','Arms slightly bent and locked. Lead with the elbows to shoulder line. Don\'t pinch the blades hard.'],
-    ['Cable lateral raise, left first','2 × 12–20 · last to failure · 60s',CUE.lat],
     ['Ab crunch machine (Sun only)','2–3 × 10–15 · last to failure · 60s']
   ]},
   {name:'Legs A',days:'Mon · strength',ex:[
@@ -798,18 +796,21 @@ const PROGRAM=[
     ['Standing single-leg calf raise, left first','3 × 10–15 · last to failure · 60s']
   ],note:'Single leg, hamstrings, power, trunk. First session dropped in a broken week.'},
   {name:'Home',days:'Evenings',ex:[
-    ['Easy pull-ups','4–6 mini-sets of 2–3 crisp reps · Mon, Thu, Fri · never to failure'],
     ['Hard pull-ups','3 @ RIR 1 · Mon, Thu'],
-    ['Dips','2 sets · Wed, Sat, Sun','Torso upright, elbows straight back, shoulders down. Start at 90° elbow depth.'],
-    ['Standing DB skull crusher','2 × 10–15 · one DB, both hands · Wed, Sat',CUE.oh],
+    ['DB curl','3 × 8–12 · Mon, Thu, Sat'],
+    ['Hammer curl','2 × 10–15 · Mon, Thu, Sat'],
+    ['Wrist curl','2 × 15–20 · Mon, Thu'],
+    ['Reverse curl','2 × 12–15 · Mon, Thu'],
+    ['DB lateral raise','4 × 12–20 · Mon, Thu, Sat',CUE.lat],
+    ['Single-arm lean-away lateral raise','4 × 12–20 · Wed','Hold something sturdy, lean away. Lead with the elbow, stop at shoulder height. Traps down.'],
+    ['Dips','2–3 × 8–15 · Wed, Sat, Sun','Torso upright, elbows straight back, shoulders down. Start at 90° elbow depth.'],
+    ['Standing DB skull crusher','2–3 × 10–15 · one DB, both hands · Wed, Sat, Sun',CUE.oh],
     ['Scapular depression on dip bars','2–3 × 8–12 · 1s hold · Wed, Sat, Sun'],
-    ['Push-up plus, hard','2–3 × 8–12 · Tue, Sat'],
-    ['DB lateral raise, light','3 × 15–20 · Mon, Thu, Sat',CUE.lat],
-    ['DB curl + hammer curl','2 × 8–12 + 2 × 10–15 · Mon, Thu'],
-    ['Wrist curl + reverse curl','2 × 15–20 + 2 × 12–15 · Mon, Thu'],
     ['Ab wheel, kneeling, full range','3 × 3–5 · Tue, Thu, Sat','Ribs down, pelvis tucked, never let the lower back sag.'],
+    ['Push-up plus, hard','2–3 × 8–12 · Tue, Sat'],
+    ['Easy pull-ups','4–6 mini-sets of 2–3 crisp reps · Mon, Thu, Fri · never to failure'],
     ['Box pistol, left first','3 × 3–5 each · Tue'],
-    ['Cossack squat','2 × 6–8 each · Tue'],
+    ['Cossack squat','2 × 6–8 each · Tue']
   ],note:'No home legs the day before gym legs or raw day. No easy pull-ups on or the day before pull days.'},
   {name:'Raw day',days:'Sat',ex:[
     ['Warm-up','A-skips, high knees, bounding, falling starts, build-ups · 15 min'],
@@ -840,7 +841,7 @@ const ROUTINES=[
 const WHY=['“I want to get <span>strong as fuck</span>.”','“Strong, muscular, and <span>explosive</span>.”','“I don\'t want to just be toned. I want to get <span>big</span> too.”','“I have <span>no excuses</span> to not be the most consistent.”'];
 const PATTERNS=['Skipping legs','Going on and off with the gym','Waiting 4+ hours to eat','Late nights on the phone','Left shoulder hiking','Standing staggered, left leg back','Underloading out of caution (the “humble gimmick”)','Random easy reps instead of hard sets','Chasing feel or new exercise trends','Too many goals at once','Not logging numbers'];
 
-const HOMEDAYS={1:['Hard pull-ups','DB curl + hammer curl','Wrist curl + reverse curl','DB lateral raise, light','Easy pull-ups'],2:['Ab wheel, kneeling, full range','Push-up plus, hard','Box pistol, left first','Cossack squat'],3:['Dips','Standing DB skull crusher','Scapular depression on dip bars'],4:['Hard pull-ups','DB curl + hammer curl','Wrist curl + reverse curl','DB lateral raise, light','Ab wheel, kneeling, full range','Easy pull-ups'],5:['Easy pull-ups'],6:['Dips','Standing DB skull crusher','Scapular depression on dip bars','DB lateral raise, light','Ab wheel, kneeling, full range','Push-up plus, hard'],0:['Dips','Scapular depression on dip bars']};
+const HOMEDAYS={1:['Hard pull-ups','DB curl','Hammer curl','Wrist curl','Reverse curl','DB lateral raise','Easy pull-ups'],2:['Ab wheel, kneeling, full range','Push-up plus, hard','Box pistol, left first','Cossack squat'],3:['Dips','Standing DB skull crusher','Single-arm lean-away lateral raise','Scapular depression on dip bars'],4:['Hard pull-ups','DB curl','Hammer curl','Wrist curl','Reverse curl','DB lateral raise','Ab wheel, kneeling, full range','Easy pull-ups'],5:['Easy pull-ups'],6:['Dips','Standing DB skull crusher','DB curl','Hammer curl','DB lateral raise','Scapular depression on dip bars','Ab wheel, kneeling, full range','Push-up plus, hard'],0:['Dips','Standing DB skull crusher','Scapular depression on dip bars']};
 const MAINDAY={1:'Legs A',4:'Legs B',2:'Push',3:'Pull',5:'Push',6:'Raw day',0:'Pull'};
 /* ---------- render build ---------- */
 const now=new Date();
@@ -990,9 +991,10 @@ function logPanel(name){
      '<button class="save">'+(today?'Update today':'Log session')+'</button></div>';
   return h;
 }
-function exHTML(e,dtext){const lp=logPanel(e[0]);return '<div class="ex'+(e[2]||lp?' hasx':'')+'"><div class="n">'+e[0]+'</div><div class="d">'+(dtext||e[1])+'</div>'+(e[2]?'<div class="cue">'+e[2]+'</div>':'')+lp+'</div>'}
+function exHTML(e,dtext){const lp=(e[3]?'<div class="logp rest-row" style="display:none;padding:10px 12px"><div class="label">Rest timer</div><div class="nbtns" style="margin-top:6px">'+e[3].map(t=>'<button data-rest="'+t+'">'+Math.floor(t/60)+':00'+(t===240?' · after failure':'')+'</button>').join('')+'</div></div>':'')+logPanel(e[0]);return '<div class="ex'+(e[2]||lp?' hasx':'')+'"><div class="n">'+e[0]+'</div><div class="d">'+(dtext||e[1])+'</div>'+(e[2]?'<div class="cue">'+e[2]+'</div>':'')+lp+'</div>'}
 function wireEx(root){
   root.querySelectorAll('.ex').forEach(ex=>{ex.onclick=ev=>{if(ev.target.closest('.logp'))return;ex.classList.toggle('open')}});
+  root.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>startRest(+b.dataset.rest));
   root.querySelectorAll('.logp .save').forEach(b=>b.onclick=()=>{
     const p=b.closest('.logp'),name=p.dataset.ex.replace(/&amp;/g,'&').replace(/&quot;/g,'"');const reps=repsOf(p.querySelector('.lr').value);if(!reps.length)return;
     const w=parseFloat(p.querySelector('.lw').value)||0,note=p.querySelector('.lnn').value.trim(),t=isoToday();
@@ -1016,7 +1018,7 @@ $('today-card').onclick=()=>{
   const d=now.getDay(),mainName=MAINDAY[d];let h='';
   h+='<div class="timer-row"><button onclick="startRest(60)">Rest 1:00</button><button onclick="startRest(120)">2:00</button><button onclick="startRest(180)">3:00</button></div>';
   if(mainName){const p=PROGRAM.find(x=>x.name===mainName);h+='<h2 style="margin-top:4px">Main · '+(mainName==='Raw day'?'Raw day':'Gym '+mainName)+'</h2><div class="card">'+p.ex.filter(e=>!(d!==0&&/Sun only/.test(e[0]))).map(e=>exHTML(e)).join('')+(p.note?'<div class="small muted" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">'+p.note+'</div>':'')+'</div>'}
-  const home=PROGRAM.find(x=>x.name==='Home').ex.filter(e=>HOMEDAYS[d].includes(e[0]));
+  const homeAll=PROGRAM.find(x=>x.name==='Home').ex;const home=HOMEDAYS[d].map(n=>homeAll.find(e=>e[0]===n)).filter(Boolean);
   h+='<h2>Home · evening</h2><div class="card">'+home.map(e=>exHTML(e,e[1].replace(/ · (Mon|Tue|Wed|Thu|Fri|Sat|Sun)( \(light\))?(, (Mon|Tue|Wed|Thu|Fri|Sat|Sun)( \(light\))?)*/,''))).join('')+'</div>';
   $('day-sheet-title').textContent=DN[d]+' · '+w.main;$('day-sheet-body').innerHTML=h;
   wireEx($('day-sheet-body'));
@@ -1335,7 +1337,7 @@ function renderToday(){
     'Gym':'<div class="att"><div class="row"><b>'+DN[d]+' · '+(MAINDAY[d]?(MAINDAY[d]==='Raw day'?'Raw day':SESSION_NAMES[d]):w.main)+'</b><span class="pill" data-open="1" style="cursor:pointer">Open ›</span></div>'+lifts.map(e=>'<div class="btb">'+beatLine(e[0])+'</div>').join('')+'</div>',
     'Lunch + glass of water':'<div class="att"><b>'+ln.n+'</b> · '+ln.p+' protein<div class="small muted">'+ln.t+'</div></div>'
   };
-  const homeEx=PROGRAM.find(x=>x.name==='Home').ex.filter(e=>HOMEDAYS[d].includes(e[0])).map(e=>e[0].split(',')[0]);
+  const homeEx=HOMEDAYS[d].map(n=>n.split(',')[0]);
   const items=DEFDAY.map(x=>({t:x[0],x:x[1],store:'day'}));
   // insert evening home extras after dinner, and nightly mobility before wind-down
   const iDinner=items.findIndex(x=>/^Dinner/.test(x.x));
