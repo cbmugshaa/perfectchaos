@@ -373,6 +373,37 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
 .setrow.pis .step button{width:36px;height:40px}
 .setrow.pis .step .rv{min-width:26px;font-size:20px}
 .setrow.pis .x{width:22px}
+
+#a-sheet .sheet-head button{color:#fff}
+.grid4{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+.grid4 .gh{font-size:10px;font-weight:800;color:var(--faint);text-align:center}
+.grid4 i{aspect-ratio:1;border-radius:7px;background:var(--g3)}
+.grid4 i.part{background:#5a5a5f}
+.grid4 i.full{background:#fff}
+.grid4 i.fut{background:transparent;box-shadow:inset 0 0 0 1.5px var(--g3)}
+.grid4 i.today{box-shadow:0 0 0 2px var(--red)}
+.lad{background:var(--g2);border-radius:18px;padding:14px 0 12px;margin-bottom:12px}
+.lad-h{display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px}
+.lad-h .t{font-size:20px;font-weight:800}
+.lad-h .t small{display:block;font-size:13px;color:var(--dim);font-weight:600;margin-top:2px}
+.lad-h .b{text-align:right;font-size:13px;color:var(--dim);font-weight:600}
+.lad-h .b b{display:block;font-size:20px;color:#fff;font-weight:800}
+.lcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px 16px 4px;scroll-padding:0 16px}
+.lcar::-webkit-scrollbar{display:none}
+.lv2{flex:0 0 calc(100% - 44px);scroll-snap-align:start;background:var(--g1);border-radius:14px;padding:14px}
+.lv2 .n{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.lv2 .g{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:4px;line-height:1.2}
+.lv2 .st{font-size:14px;font-weight:700;margin-top:8px;color:var(--dim)}
+.lv2.cur{box-shadow:inset 0 0 0 1.5px #fff}
+.lv2.cur .st{color:#fff}
+.lv2.done .st{color:var(--red)}
+.lv2.fut{opacity:.55}
+.lv2 .hit{margin-top:10px;width:100%;padding:11px;border-radius:10px;background:#fff;color:#000;font-weight:800}
+.lv2 .hit:disabled{background:var(--g3);color:var(--dim)}
+.ldots{display:flex;gap:5px;padding:8px 16px 0}
+.ldots i{flex:1;height:4px;border-radius:4px;background:var(--g3)}
+.ldots i.on{background:#fff}
+.ldots i.cur{background:var(--red)}
 </style>
 </head>
 <body>
@@ -392,26 +423,18 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
   <div class="status" id="t-status"></div>
 </section>
 
-<!-- ================= PROGRESS + HISTORY ================= -->
+<!-- ================= PROGRESS ================= -->
 <section class="view" id="v-progress">
   <h1>Progress</h1>
-  <div class="seg2" id="p-seg"><button data-p="weight" class="on">Weight</button><button data-p="history">History</button></div>
-  <div id="p-weight">
-    <div class="pc" style="padding:14px 16px">
-      <div class="row"><div><div class="label">Current</div><div class="big2" id="p-cur"></div></div><div style="text-align:right"><div class="label">Target</div><div style="font-weight:800;font-size:18px">73–75kg</div><div class="small muted">+0.25–0.4kg/week</div></div></div>
-      <div id="p-chart" style="margin-top:14px"></div>
-      <div style="margin-top:10px;font-weight:800;font-size:16px" id="p-rate"></div>
-      <div class="small muted" style="margin-top:2px" id="p-status"></div>
-    </div>
-    <div class="pc" style="padding:14px 16px">
-      <div class="row"><div><div class="label">Arm · relaxed</div><div class="big2" style="font-size:28px" id="p-arm-r"></div></div><div style="text-align:right"><div class="label">Flexed</div><div class="big2" style="font-size:28px" id="p-arm-f"></div></div></div>
-      <div class="small" style="margin-top:8px;font-weight:700" id="p-arm-chg"></div>
-    </div>
-    <div class="lbl">Weigh-ins</div>
-    <div class="pc" id="p-wlist"></div>
+  <div class="pc" style="padding:14px 16px">
+    <div class="row"><span class="label">Last 4 weeks</span><span class="small muted" id="p-cons-n"></span></div>
+    <div class="grid4" id="p-grid"></div>
   </div>
-  <div id="p-history" style="display:none">
-    <div class="pc" id="h-list"></div>
+  <div id="p-ladders"></div>
+  <div class="pc" style="padding:14px 16px" id="p-arm"></div>
+  <div class="pc" style="padding:4px 16px">
+    <div class="hrow" style="cursor:default"><span class="nm">Weigh-in<small id="p-wi-sub"></small></span><b id="p-wi"></b></div>
+    <button class="hrow" id="p-all"><span class="nm">All exercises<small>every logged session</small></span><span class="chev2">›</span></button>
   </div>
 </section>
 
@@ -548,6 +571,12 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
   <div class="sheet-body" id="l-body"></div>
 </div>
 
+<!-- all exercises sheet -->
+<div class="sheet" id="a-sheet">
+  <div class="sheet-head"><b>All exercises</b><button data-close="a-sheet">Done</button></div>
+  <div class="sheet-body"><div class="pc" id="h-list"></div></div>
+</div>
+
 <!-- history detail sheet -->
 <div class="sheet" id="h-sheet">
   <div class="sheet-head"><b id="h-head">History</b><button data-close="h-sheet">Done</button></div>
@@ -630,7 +659,7 @@ function showView(v){
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='today'&&window.renderT)renderT();
-  if(v==='progress'&&window.renderP){renderP();renderH()}
+  if(v==='progress'&&window.renderP){renderP();snapLadders()}
   window.scrollTo(0,0);
 }
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
@@ -749,16 +778,12 @@ function renderT(){
     '<div class="r'+(m>=P.set.mt?' done':'')+'">'+CHK+'<span class="nm">Milk<small>glasses</small></span><span class="cnt"><span class="v">'+m+'<small> / '+P.set.mt+'</small></span><button data-a="m-">−</button><button class="plus" data-a="m+">+1</button></span></div>'+
     '<div class="r'+(D.mob?' done':'')+'"><span data-a="mob">'+CHK+'</span><span class="nm" data-a="mobx">Mobility (8 min) <span class="chev2" style="font-size:15px">⌄</span></span></div>'+
     '<div class="mob'+(window._mobOpen?' on':'')+'">'+MOBILITY.join('<br>')+'</div>';
-  // weigh-in (Mondays)
+  // weigh-in (first Monday of the month)
   const wi=$('t-weigh');
-  if(dw===1){const ex=S.weights.find(x=>x.d===iso),firstMon=now.getDate()<=7,ar=S.arms.find(x=>x.d===iso);
-    wi.innerHTML='<div class="pc" style="padding:12px 16px"><div class="label">Weigh-in (gym scale)</div>'+
-      '<div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="t-kg" type="number" step="0.1" inputmode="decimal" placeholder="kg" value="'+(ex?ex.kg:'')+'">'+
-      (firstMon?'':'<button class="wbtn" id="t-kg-save">'+(ex?'✓':'Save')+'</button>')+'</div>'+
-      (firstMon?'<div class="label" style="margin-top:12px">Arm (optional) · relaxed / flexed cm</div><div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="t-ar" type="number" step="0.1" inputmode="decimal" placeholder="relaxed" value="'+(ar?ar.r:'')+'"><input class="inp" id="t-af" type="number" step="0.1" inputmode="decimal" placeholder="flexed" value="'+(ar?ar.f:'')+'"><button class="wbtn" id="t-kg-save">'+(ex?'✓':'Save')+'</button></div>':'')+'</div>';
-    $('t-kg-save').onclick=()=>{const kg=parseFloat($('t-kg').value);if(kg){S.weights=S.weights.filter(x=>x.d!==iso);S.weights.push({d:iso,kg})}
-      if(firstMon){const r=parseFloat($('t-ar').value),f=parseFloat($('t-af').value);if(r&&f){S.arms=S.arms.filter(x=>x.d!==iso);S.arms.push({d:iso,r,f})}}
-      save();renderT();renderP()}}
+  if(dw===1&&now.getDate()<=7){const ex=S.weights.find(x=>x.d===iso);
+    wi.innerHTML='<div class="pc" style="padding:12px 16px"><div class="label">Monthly weigh-in (gym scale)</div>'+
+      '<div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="t-kg" type="number" step="0.1" inputmode="decimal" placeholder="kg" value="'+(ex?ex.kg:'')+'"><button class="wbtn" id="t-kg-save">'+(ex?'✓':'Save')+'</button></div></div>';
+    $('t-kg-save').onclick=()=>{const kg=parseFloat($('t-kg').value);if(kg){S.weights=S.weights.filter(x=>x.d!==iso);S.weights.push({d:iso,kg});save();renderT();renderP()}}}
   else wi.innerHTML='';
   // training
   let h='';
@@ -823,7 +848,7 @@ function renderL(){
        '<button class="addset" id="l-add">+ set</button><div class="fb" id="l-fb"></div>'+
        '<input class="inp" id="l-note" placeholder="Partial rep / note" value="'+esc(L.note)+'" style="margin-top:12px;font-size:15px">';
   }else if(it.k==='pistol'){
-    h+='<div class="lcard" id="l-card"><div class="setrow"><span style="flex:1;font-weight:700">Box height</span><div class="w"><input type="number" inputmode="numeric" id="l-box" value="'+(L.box||'')+'" placeholder="cm"><div class="unit">cm</div></div></div>'+
+    h+='<div class="lcard" id="l-card"><div class="setrow"><span style="flex:1;font-weight:700">Box height</span><div class="w"><input type="number" inputmode="numeric" id="l-box" value="'+(L.box||'')+'" placeholder="cm"><div class="unit">cm · 0 = full</div></div></div>'+
       L.sets.map((s,i)=>'<div class="setrow pis"><span class="sn">'+(i+1)+'</span><div class="step"><span class="lr">L</span><button data-pl="'+i+'" data-d="-1">−</button><span class="rv">'+s.l+'</span><button data-pl="'+i+'" data-d="1">+</button></div><div class="step"><span class="lr">R</span><button data-pr="'+i+'" data-d="-1">−</button><span class="rv">'+s.r+'</span><button data-pr="'+i+'" data-d="1">+</button></div><button class="x" data-x="'+i+'">✕</button></div>').join('')+'</div>'+
       '<button class="addset" id="l-add">+ set</button><div class="fb" id="l-fb"></div>';
   }else if(it.k==='hold'){
@@ -908,30 +933,73 @@ function openKnee(){const iso=isoToday(),K=P.knee[iso]||{l:0,r:0};
 }
 
 /* ---------- PROGRESS ---------- */
+const PIST_BOXES=[50,45,40,35,30,25,20];
+const bwSets=n=>logsOf(n).map(x=>({d:x.d,sets:x.sets||[]}));
+const LADDERS=[
+  {k:'pull',name:'Pull-ups',sub:'→ muscle-up',ex:'Hard pull-ups',levels:[
+    {g:'5 strict pull-ups',t:x=>x.sets.some(s=>s.r>=5)},
+    {g:'8 strict pull-ups',t:x=>x.sets.some(s=>s.r>=8)},
+    {g:'10 strict pull-ups',t:x=>x.sets.some(s=>s.r>=10)},
+    {g:'5 chest-to-bar pull-ups',m:1},
+    {g:'3 slow muscle-up negatives',m:1},
+    {g:'First muscle-up',m:1},
+    {g:'3 muscle-ups',m:1}],
+   best:L=>{const b=Math.max(0,...L.flatMap(x=>x.sets.map(s=>s.r)));return b?b+' reps':'—'}},
+  {k:'dips',name:'Dips',sub:'muscle-up support',ex:'Dips',levels:[
+    {g:'8 dips',t:x=>x.sets.some(s=>s.r>=8)},
+    {g:'12 dips',t:x=>x.sets.some(s=>s.r>=12)},
+    {g:'15 dips',t:x=>x.sets.some(s=>s.r>=15)},
+    {g:'+5kg × 8',t:x=>x.sets.some(s=>s.w>=5&&s.r>=8)},
+    {g:'+10kg × 8',t:x=>x.sets.some(s=>s.w>=10&&s.r>=8)},
+    {g:'8 straight-bar dips',m:1}],
+   best:L=>{let b=null;L.forEach(x=>x.sets.forEach(s=>{if(!b||s.w>b.w||(s.w===b.w&&s.r>b.r))b=s}));return b?(b.w?'+'+b.w+'kg × ':'')+b.r+(b.w?'':' reps'):'—'}},
+  {k:'pistol',name:'Pistol',sub:'both legs · left first',ex:'Box pistol',levels:[
+    ...PIST_BOXES.map(h=>({g:'3 × 5 on a '+h+'cm box',t:x=>x.box!==''&&x.box!=null&&+x.box<=h&&x.sets.filter(s=>s.l>=5&&s.r>=5).length>=3})),
+    {g:'Full depth left × 3',t:x=>+x.box===0&&x.box!==''&&x.sets.some(s=>s.l>=3)},
+    {g:'Full depth both legs 3 × 5',t:x=>+x.box===0&&x.box!==''&&x.sets.filter(s=>s.l>=5&&s.r>=5).length>=3}],
+   best:L=>{const bx=L.filter(x=>x.box!==''&&x.box!=null).map(x=>+x.box);return bx.length?(Math.min(...bx)===0?'Full depth':'Box '+Math.min(...bx)+'cm'):'—'}}
+];
+const NEED=2;
+function ladderState(ld){P.lvl=P.lvl||{};const man=P.lvl[ld.k]=P.lvl[ld.k]||{};
+  const L=logsOf(ld.ex).map(x=>({d:x.d,sets:x.sets||[],box:x.box}));
+  const hits=ld.levels.map((lv,i)=>{const ds=new Set(lv.m?(man[i]||[]):L.filter(x=>{try{return lv.t(x)}catch(e){return false}}).map(x=>x.d));return ds.size});
+  let cur=hits.findIndex(h=>h<NEED);if(cur<0)cur=ld.levels.length;return {L,hits,cur,man}}
+function e1rm(w,r){return w*(1+r/30)}
 function renderP(){
+  // consistency grid: last 4 weeks, Mon-Sun rows
+  const t=new Date();t.setHours(0,0,0,0);const off=(t.getDay()+6)%7;const start=new Date(t);start.setDate(t.getDate()-off-21);
+  let g='MTWTFSS'.split('').map(c=>'<span class="gh">'+c+'</span>').join(''),full=0,past=0;
+  for(let i=0;i<28;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=isoOf(d);
+    if(d>t){g+='<i class="fut"></i>';continue}past++;
+    const its=dayItems(iso),n=its.filter(x=>x[1]).length,c=n===its.length?'full':n>0?'part':'';if(c==='full')full++;
+    g+='<i class="'+c+(+d===+t?' today':'')+'"></i>'}
+  $('p-grid').innerHTML=g;$('p-cons-n').textContent=full+' / '+past+' days complete';
+  // ladders
+  $('p-ladders').innerHTML=LADDERS.map((ld,li)=>{const st=ladderState(ld),N=ld.levels.length,done=st.cur>=N;
+    return '<div class="lad"><div class="lad-h"><div class="t">'+ld.name+'<small>'+(done?'All levels done':'Level '+(st.cur+1)+' of '+N)+' · '+ld.sub+'</small></div><div class="b">Best<b>'+ld.best(st.L)+'</b></div></div>'+
+      '<div class="lcar" data-li="'+li+'">'+ld.levels.map((lv,i)=>{const h=st.hits[i],cls=i<st.cur?'done':i===st.cur?'cur':'fut';
+        const today=lv.m&&(st.man[i]||[]).includes(isoToday());
+        return '<div class="lv2 '+cls+'"><div class="n">Level '+(i+1)+'</div><div class="g">'+lv.g+'</div><div class="st">'+(i<st.cur?'✓ Done':i===st.cur?'Hit in '+Math.min(h,NEED)+' / '+NEED+' sessions':'Locked')+'</div>'+
+          (lv.m&&i===st.cur?'<button class="hit" data-hit="'+li+':'+i+'"'+(today?' disabled':'')+'>'+(today?'Counted today ✓':'Hit it today')+'</button>':'')+'</div>'}).join('')+'</div>'+
+      '<div class="ldots">'+ld.levels.map((_,i)=>'<i class="'+(i<st.cur?'on':i===st.cur?'cur':'')+'"></i>').join('')+'</div></div>'}).join('');
+  $('p-ladders').querySelectorAll('[data-hit]').forEach(b=>b.onclick=()=>{const [li,i]=b.dataset.hit.split(':').map(Number),ld=LADDERS[li],st=ladderState(ld);
+    st.man[i]=st.man[i]||[];if(!st.man[i].includes(isoToday()))st.man[i].push(isoToday());save();const before=st.cur;renderP();snapLadders();
+    if(ladderState(ld).cur>before)celebrate('Level up',ld.name,ld.levels[i].g)});
+  // arm: DB curl estimated max
+  const C=logsOf('DB curl').filter(x=>(x.sets||[]).some(s=>s.w>0));
+  const bestE=x=>x.sets.reduce((m,s)=>{const e=e1rm(+s.w||0,s.r);return e>m.e?{e,s}:m},{e:0,s:null});
+  if(C.length){const all=C.map(bestE),top=all.reduce((a,b)=>b.e>a.e?b:a),first=all[0];const ch=top.e-first.e;
+    $('p-arm').innerHTML='<div class="row"><div><div class="label">Arm · DB curl</div><div class="big2">'+top.e.toFixed(1)+'<small>kg est. max</small></div></div><div style="text-align:right"><div class="label">Best set</div><div style="font-weight:800;font-size:18px">'+top.s.w+'kg × '+top.s.r+'</div></div></div>'+
+      '<div class="small" style="margin-top:8px;font-weight:700">'+(ch>0.05?'<span style="color:var(--red)">+'+ch.toFixed(1)+'kg</span> since your first logged curl':'Estimated from your best set. No maxing out needed.')+'</div>'}
+  else $('p-arm').innerHTML='<div class="label">Arm · DB curl</div><div class="small muted" style="margin-top:6px">Log a DB curl set and your estimated max shows here.</div>';
+  // monthly weigh-in line
   const W=S.weights.slice().sort((a,b)=>a.d<b.d?-1:1),last=W[W.length-1];
-  $('p-cur').innerHTML=last?last.kg.toFixed(1)+'<small>kg</small>':'—';
-  // chart with target band from the first weigh-in
-  if(W.length>=2){const w=320,h=120,pad=8,t0=+new Date(W[0].d),t1=Math.max(+new Date(last.d),t0+7*864e5);
-    const wk=(t1-t0)/(7*864e5),lo=Math.min(...W.map(x=>x.kg))-0.4,hi=Math.max(...W.map(x=>x.kg),W[0].kg+0.4*wk)+0.4;
-    const X=t=>pad+(t-t0)/(t1-t0)*(w-2*pad),Y=k=>h-pad-(k-lo)/(hi-lo)*(h-2*pad);
-    const band='M'+X(t0)+','+Y(W[0].kg)+' L'+X(t1)+','+Y(W[0].kg+0.4*wk)+' L'+X(t1)+','+Y(W[0].kg+0.25*wk)+' Z';
-    $('p-chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block"><path d="'+band+'" fill="rgba(255,255,255,.10)"/><polyline points="'+W.map(x=>X(+new Date(x.d))+','+Y(x.kg)).join(' ')+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+W.map(x=>'<circle cx="'+X(+new Date(x.d))+'" cy="'+Y(x.kg)+'" r="3.2" fill="#fff"/>').join('')+'</svg><div class="small muted" style="margin-top:4px">Shaded = target band from your first weigh-in</div>'}
-  else $('p-chart').innerHTML='<div class="small muted">Log a second weigh-in to see the line.</div>';
-  // 3-week average change
-  let rate=null;if(W.length>=2){const lt=+new Date(last.d);const base=W.filter(x=>lt-new Date(x.d)>=14*864e5).filter(x=>lt-new Date(x.d)<=21*864e5)[0]||W.filter(x=>lt-new Date(x.d)>=7*864e5).pop();
-    if(base)rate=(last.kg-base.kg)/((lt-new Date(base.d))/(7*864e5))}
-  $('p-rate').textContent=rate==null?'Rate shows after 2 weekly weigh-ins':(rate>=0?'+':'')+rate.toFixed(2)+' kg/week · last 3 weeks';
-  $('p-status').textContent=rate==null?'':rate>0.5?'Gaining fast — trim extras':rate<0.15?'Gaining slowly — add a no-whey shake':rate>=0.25&&rate<=0.4?'On track':rate<0.25?'Slightly under target':'Slightly over target';
-  $('p-status').style.color=rate!=null&&rate>=0.25&&rate<=0.4?'#fff':'';
-  const A=S.arms.slice().sort((a,b)=>a.d<b.d?-1:1),a0=A[0],a1=A[A.length-1];
-  $('p-arm-r').innerHTML=a1?a1.r.toFixed(1)+'<small>cm</small>':'—';$('p-arm-f').innerHTML=a1?a1.f.toFixed(1)+'<small>cm</small>':'—';
-  const sg=v=>(v>=0?'+':'')+v.toFixed(1);
-  $('p-arm-chg').innerHTML=A.length>=2?'<span style="color:var(--red)">'+sg(a1.r-a0.r)+'cm relaxed · '+sg(a1.f-a0.f)+'cm flexed</span> since '+new Date(a0.d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'}):'Logged on the first Monday of each month.';
-  $('p-wlist').innerHTML=W.length?W.slice().reverse().map(x=>'<div class="hrow"><span class="nm">'+new Date(x.d+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+'</span><b>'+x.kg.toFixed(1)+'kg</b><button data-wd="'+x.d+'" style="color:var(--faint);padding:0 4px 0 10px">✕</button></div>').join(''):'<div class="hrow"><span class="nm muted">No weigh-ins yet</span></div>';
-  $('p-wlist').querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{S.weights=S.weights.filter(x=>x.d!==b.dataset.wd);save();renderP()});
+  const nm=(()=>{const d=new Date();d.setHours(0,0,0,0);for(let i=0;i<40;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===1&&x.getDate()<=7&&!(i===0&&S.weights.some(w=>w.d===isoToday())))return x}return null})();
+  $('p-wi').textContent=last?last.kg.toFixed(1)+'kg':'—';
+  $('p-wi-sub').textContent=(last?'last '+new Date(last.d+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' · ':'')+(nm?'next '+nm.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}):'');
 }
-document.querySelectorAll('#p-seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#p-seg button').forEach(x=>x.classList.toggle('on',x===b));$('p-weight').style.display=b.dataset.p==='weight'?'':'none';$('p-history').style.display=b.dataset.p==='history'?'':'none';renderH()});
+function snapLadders(){requestAnimationFrame(()=>document.querySelectorAll('#p-ladders .lcar').forEach(c=>{const ld=LADDERS[+c.dataset.li],st=ladderState(ld),i=Math.min(st.cur,ld.levels.length-1),el=c.children[i];if(el)c.scrollLeft=el.offsetLeft-16}))}
+$('p-all').onclick=()=>{renderH();$('a-sheet').classList.add('on')};
 
 /* ---------- HISTORY ---------- */
 function kindOf(n){for(const d of Object.values(P.plan))for(const it of d.items)if(it.n===n)return it.k;const L=P.logs[n]||[];const x=L[0]||{};return x.secs?'hold':x.touch!=null?'touch':x.min!=null?'min':x.done?'done':x.sets&&x.sets[0]&&x.sets[0].l!=null?'pistol':'wr'}
