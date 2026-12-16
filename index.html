@@ -720,13 +720,13 @@ const CHK='<span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19
 const V=(n,t)=>({n,t,g:'Volume',k:'wr'}), BW=(n,t,g)=>({n,t,g:g||'Volume',k:'bw'});
 const ARMS=[V('DB curl','3 × 8–12'),V('Hammer curl','2 × 10–15'),V('Wrist curl','2 × 15–20'),V('Reverse curl','2 × 12–15')];
 const DEFAULT_PLAN={
-  1:{gym:'Legs',items:[...ARMS,V('DB lateral raise','4 × 12–20 · left first'),BW('Hard pull-ups','3 sets · stop 1 rep before failure','Skills')]},
-  2:{gym:'Push',items:[BW('Ab wheel','3 × 3–5'),BW('Push-up plus','2–3 × 8–12','Skills'),{n:'Box pistol',t:'3 × 3–5 each leg · left first',g:'Skills',k:'pistol'},{n:'Wall handstand hold',t:'3 sets',g:'Skills',k:'hold'}]},
-  3:{gym:'Pull',items:[{n:'Max approach jumps',t:'5–8 · full rest, every jump all-out',g:'Explosive',k:'touch'},{n:'Pickup basketball',t:'minutes',g:'Explosive',k:'min'},BW('Dips','2 × 8–15 · add weight when 15 is easy'),V('Skull crusher','2–3 × 10–15'),V('Single-arm lean-away lateral raise','4 × 12–20 · left first')]},
-  4:{gym:'Strength',items:[...ARMS,V('DB lateral raise','4 × 12–20'),BW('Ab wheel','3 × 3–5'),BW('Hard pull-ups','3 sets','Skills')]},
+  1:{gym:'Legs',items:[...ARMS,V('DB lateral raise','4 × 12–20 · left first'),BW('Hard pull-ups','3 sets · stop 1 rep before failure','Skills'),BW('Easy pull-ups','4–6 × 2–3 · never to failure','Skills')]},
+  2:{gym:'Push',items:[BW('Ab wheel','3 × 3–5'),BW('Push-up plus','2–3 × 8–12','Skills'),{n:'Box pistol',t:'3 × 3–5 each leg · left first',g:'Skills',k:'pistol'},{n:'Wall handstand hold',t:'3 × 20–40s',g:'Skills',k:'hold'}]},
+  3:{gym:'Pull',items:[{n:'Max approach jumps',t:'5–8 · full rest, every jump all-out',g:'Explosive',k:'touch'},{n:'Pickup basketball',t:'minutes',g:'Explosive',k:'min'},BW('Dips','2–3 × 8–15 · add weight when 15 is easy'),V('Skull crusher','2–3 × 10–15'),V('Single-arm lean-away lateral raise','4 × 12–20 · left first')]},
+  4:{gym:'Strength',items:[...ARMS,V('DB lateral raise','4 × 12–20'),BW('Ab wheel','3 × 3–5'),BW('Hard pull-ups','3 sets','Skills'),BW('Easy pull-ups','4–6 × 2–3 · never to failure','Skills')]},
   5:{gym:'Push',items:[BW('Easy pull-ups','4–6 × 2–3 · never to failure','Skills')]},
-  6:{gym:'',items:[{n:'Sprints',t:'6–8 × 20–40m · walk back + 1.5–2 min rest',g:'Explosive',k:'done'},{n:'Max approach jumps',t:'5',g:'Explosive',k:'touch'},{n:'Broad jumps',t:'3 × 3',g:'Explosive',k:'done'},BW('Dips','2 × 8–15'),V('Skull crusher','2–3 × 10–15'),V('DB curl','3 × 8–12'),V('Hammer curl','2 × 10–15'),V('DB lateral raise','4 × 12–20')]},
-  0:{gym:'Pull',items:[BW('Dips','2 × 8–15'),V('Skull crusher','2–3 × 10–15')]}
+  6:{gym:'',items:[{n:'Sprints',t:'6–8 × 20–40m · walk back + 1.5–2 min rest',g:'Explosive',k:'done'},{n:'Max approach jumps',t:'5',g:'Explosive',k:'touch'},{n:'Broad jumps',t:'3 × 3',g:'Explosive',k:'done'},BW('Dips','2–3 × 8–15'),V('Skull crusher','2–3 × 10–15'),V('DB curl','3 × 8–12'),V('Hammer curl','2 × 10–15'),V('DB lateral raise','4 × 12–20')]},
+  0:{gym:'Pull',items:[BW('Dips','2–3 × 8–15'),V('Skull crusher','2–3 × 10–15'),BW('Scapular depressions','2 × 8–12 · 1s hold','Skills')]}
 };
 const GROUPS=['Explosive','Volume','Skills'];
 const KINDS={wr:'Weight × reps',bw:'Bodyweight reps (+kg)',pistol:'Pistol (L/R + box)',hold:'Hold (seconds)',touch:'Jump touch',done:'Done tick',min:'Minutes'};
@@ -744,6 +744,15 @@ if(!P.migrated){
     (arr||[]).forEach(x=>{if(!P.logs[nn].some(y=>y.d===x.d))P.logs[nn].push({d:x.d,sets:(x.reps||[]).map(r=>({w:x.w||0,r})),note:x.note||''})})});
   Object.keys(S.hist||{}).forEach(k=>{if(S.hist[k]){const [y,m,d]=k.split('-');const iso=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');P.days[iso]=P.days[iso]||{};P.days[iso].gym=true}});
   P.migrated=1;save();
+}
+if((P.planVer||1)<2){
+  const has=(d,n)=>(P.plan[d]||{items:[]}).items.some(x=>x.n===n);
+  [1,4].forEach(d=>{if(P.plan[d]&&!has(d,'Easy pull-ups'))P.plan[d].items.push(BW('Easy pull-ups','4–6 × 2–3 · never to failure','Skills'))});
+  if(P.plan[0]&&!has(0,'Scapular depressions'))P.plan[0].items.push(BW('Scapular depressions','2 × 8–12 · 1s hold','Skills'));
+  Object.values(P.plan).forEach(dp=>dp.items.forEach(it=>{
+    if(it.n==='Dips'&&/^2 × 8–15/.test(it.t))it.t=it.t.replace(/^2 × 8–15/,'2–3 × 8–15');
+    if(it.n==='Wall handstand hold'&&it.t==='3 sets')it.t='3 × 20–40s';}));
+  P.planVer=2;save();
 }
 const day=iso=>(P.days[iso]=P.days[iso]||{});
 const lkey=n=>n.trim();
