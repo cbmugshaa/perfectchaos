@@ -404,6 +404,9 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
 .ldots i{flex:1;height:4px;border-radius:4px;background:var(--g3)}
 .ldots i.on{background:#fff}
 .ldots i.cur{background:var(--red)}
+
+.hb img{width:100%;display:block;border-radius:10px;margin-bottom:10px;background:#fff}
+.hb,.hb *{touch-action:pan-x pan-y pinch-zoom}
 </style>
 </head>
 <body>
@@ -611,6 +614,9 @@ select{font:inherit;background:var(--card2);color:var(--text);border:0;border-ra
       <div class="small muted" style="margin-top:8px">iPhone can clear web app storage. Export now and then.</div>
     </div>
     <button class="sbtn" id="s-reset" style="margin-top:18px;color:var(--dim)">Reset plan to default</button>
+    <div class="lbl" style="margin-top:26px">Handbook · Beast Protocol v3</div>
+    <div class="small muted" style="margin:0 2px 8px">Pinch to zoom.</div>
+    <div class="hb"><img loading="lazy" alt="Page 1" src="hb/p-01.jpg"><img loading="lazy" alt="Page 2" src="hb/p-02.jpg"><img loading="lazy" alt="Page 3" src="hb/p-03.jpg"><img loading="lazy" alt="Page 4" src="hb/p-04.jpg"><img loading="lazy" alt="Page 5" src="hb/p-05.jpg"><img loading="lazy" alt="Page 6" src="hb/p-06.jpg"><img loading="lazy" alt="Page 7" src="hb/p-07.jpg"><img loading="lazy" alt="Page 8" src="hb/p-08.jpg"><img loading="lazy" alt="Page 9" src="hb/p-09.jpg"><img loading="lazy" alt="Page 10" src="hb/p-10.jpg"><img loading="lazy" alt="Page 11" src="hb/p-11.jpg"></div>
   </div>
 </div>
 
@@ -1169,8 +1175,8 @@ $('log-sess').onclick=()=>{const t=$('sess-topic').value;S.topics[t]=(S.topics[t
 renderT();renderP();renderH();
 showView('today');
 /* no zoom */
-['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
-let lastTouch=0;document.addEventListener('touchend',e=>{const t=Date.now();if(t-lastTouch<300&&!(e.target.closest&&e.target.closest('input,select,textarea'))){e.preventDefault();e.target.click&&e.target.click()}lastTouch=t},{passive:false});
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>{if(!(e.target.closest&&e.target.closest('.hb')))e.preventDefault()},{passive:false}));
+let lastTouch=0;document.addEventListener('touchend',e=>{const t=Date.now();if(t-lastTouch<300&&!(e.target.closest&&e.target.closest('input,select,textarea,.hb'))){e.preventDefault();e.target.click&&e.target.click()}lastTouch=t},{passive:false});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
